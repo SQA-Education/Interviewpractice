@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQA Education — Interview Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sqa-purple: #484385;
+    --sqa-purple-dark: #322d6b;
+    --sqa-purple-light: #6a64a8;
+    --sqa-orange: #f07f3d;
+    --sqa-orange-light: #ff9c5e;
+    --cream: #fdf8f0;
+    --warm-white: #fffaf2;
+    --soft-gray: #f0ecf5;
+    --text-dark: #1a1632;
+    --text-soft: #4a4664;
+    --success-green: #2d8659;
+    --shadow-purple: rgba(72, 67, 133, 0.18);
+    --shadow-orange: rgba(240, 127, 61, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--sqa-orange) 0%, transparent 70%);
+    opacity: 0.08;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--sqa-purple) 0%, transparent 70%);
+    opacity: 0.06;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 40px 20px;
+    background: var(--sqa-purple);
+    border-radius: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px var(--shadow-purple);
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(240, 127, 61, 0.3) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .logo-mark {
+    display: inline-block;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-mark svg {
+    width: 70px;
+    height: 50px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--sqa-orange-light);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-sub {
+    font-size: 17px;
+    opacity: 0.92;
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: white;
+    padding: 18px 24px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px var(--shadow-purple);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sqa-purple);
+    white-space: nowrap;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: var(--soft-gray);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sqa-orange) 0%, var(--sqa-orange-light) 100%);
+    border-radius: 999px;
+    width: 0%;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* ACTIVITY CARD */
+  .activity {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 40px var(--shadow-purple);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .activity.complete {
+    background: linear-gradient(135deg, #f9f5ff 0%, #fff6ec 100%);
+  }
+
+  .activity-number {
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    background: var(--sqa-orange);
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    box-shadow: 0 8px 20px var(--shadow-orange);
+  }
+
+  .activity-tag {
+    display: inline-block;
+    background: var(--soft-gray);
+    color: var(--sqa-purple);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    margin-left: 60px;
+  }
+
+  .activity h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--sqa-purple);
+    margin-bottom: 12px;
+    margin-left: 60px;
+    line-height: 1.25;
+  }
+
+  .activity-intro {
+    color: var(--text-soft);
+    margin-bottom: 24px;
+    font-size: 16px;
+    margin-left: 60px;
+  }
+
+  /* STAR BOXES */
+  .star-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .star-box {
+    background: var(--cream);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .star-box.filled {
+    background: white;
+    border-color: var(--sqa-orange);
+  }
+
+  .star-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--sqa-orange);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .star-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sqa-purple);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* QUESTIONS */
+  .question {
+    background: var(--warm-white);
+    border-left: 4px solid var(--sqa-orange);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 0 12px 12px 0;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  .question::before {
+    content: '"';
+    font-size: 40px;
+    line-height: 0;
+    vertical-align: -10px;
+    color: var(--sqa-orange);
+    margin-right: 2px;
+  }
+  .question::after {
+    content: '"';
+    font-size: 40px;
+    line-height: 0;
+    vertical-align: -20px;
+    color: var(--sqa-orange);
+    margin-left: 2px;
+  }
+
+  /* INPUT FIELDS */
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sqa-purple);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  .field-label .helper {
+    font-weight: 400;
+    color: var(--text-soft);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--soft-gray);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    transition: all 0.2s ease;
+    resize: vertical;
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--sqa-orange);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(240, 127, 61, 0.1);
+  }
+
+  textarea { min-height: 80px; }
+
+  /* MATCHING ACTIVITY */
+  .match-pair {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+  }
+
+  .match-prompt {
+    background: var(--sqa-purple);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .match-arrow {
+    color: var(--sqa-orange);
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--soft-gray);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23484385' stroke-width='3'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+
+  .match-select:focus {
+    outline: none;
+    border-color: var(--sqa-orange);
+  }
+
+  .match-select.correct {
+    border-color: var(--success-green);
+    background-color: #e8f7ef;
+  }
+
+  .match-select.incorrect {
+    border-color: #c44;
+    background-color: #fbecec;
+  }
+
+  /* DO/DON'T */
+  .dodont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .dodont-col {
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .do-col { background: #e8f7ef; border: 2px solid var(--success-green); }
+  .dont-col { background: #fbecec; border: 2px solid #c44; }
+
+  .dodont-header {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .do-col .dodont-header { color: var(--success-green); }
+  .dont-col .dodont-header { color: #c44; }
+
+  .dodont-zone {
+    min-height: 60px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px dashed rgba(0,0,0,0.1);
+  }
+
+  .draggable {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 6px 0;
+    cursor: grab;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .draggable:hover {
+    border-color: var(--sqa-orange);
+    transform: translateY(-2px);
+  }
+
+  .draggable.dragging { opacity: 0.5; }
+
+  .draggable-pool {
+    background: var(--soft-gray);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .draggable-pool-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sqa-purple);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--sqa-orange);
+    color: white;
+    box-shadow: 0 6px 18px var(--shadow-orange);
+  }
+
+  .btn-primary:hover {
+    background: var(--sqa-orange-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow-orange);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--sqa-purple);
+    border: 2px solid var(--sqa-purple);
+  }
+
+  .btn-secondary:hover {
+    background: var(--sqa-purple);
+    color: white;
+  }
+
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff6ec 0%, #fde8d4 100%);
+    border-left: 4px solid var(--sqa-orange);
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+
+  .feedback.show { display: block; }
+
+  .feedback-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--sqa-purple);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-body { font-size: 14.5px; color: var(--text-soft); line-height: 1.6; }
+  .feedback-body strong { color: var(--sqa-purple); }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* COMPLETION */
+  .completion {
+    background: var(--sqa-purple);
+    color: white;
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    margin-top: 40px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px var(--shadow-purple);
+  }
+
+  .completion.show { display: block; animation: slideIn 0.6s ease; }
+
+  .completion::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(240, 127, 61, 0.25) 0%, transparent 50%);
+  }
+
+  .completion-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--sqa-orange);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 30px var(--shadow-orange);
+  }
+
+  .completion h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .completion p {
+    font-size: 17px;
+    opacity: 0.9;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* PEP TALK QUOTES */
+  .pep-talk {
+    background: linear-gradient(135deg, var(--sqa-purple) 0%, var(--sqa-purple-light) 100%);
+    color: white;
+    padding: 24px 28px;
+    border-radius: 16px;
+    margin: 32px 0;
+    text-align: center;
+    box-shadow: 0 8px 24px var(--shadow-purple);
+  }
+
+  .pep-talk-text {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .pep-talk-text strong { color: var(--sqa-orange-light); font-style: normal; }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .container { padding: 24px 16px 60px; }
+    header { padding: 32px 20px; border-radius: 18px; }
+    .activity { padding: 30px 22px 28px; border-radius: 18px; }
+    .activity h2, .activity-intro, .activity-tag { margin-left: 50px; }
+    .activity-number { width: 40px; height: 40px; font-size: 18px; left: 22px; top: -16px; }
+    .star-grid { grid-template-columns: repeat(2, 1fr); }
+    .dodont-grid { grid-template-columns: 1fr; }
+    .match-pair { grid-template-columns: 1fr; gap: 6px; }
+    .match-arrow { display: none; }
+    .action-row { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-mark">
+      <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#f07f3d">
+          <rect x="48" y="10" width="4" height="50" rx="1"/>
+          <rect x="40" y="13" width="4" height="47" rx="1" transform="rotate(-8 42 36)"/>
+          <rect x="56" y="13" width="4" height="47" rx="1" transform="rotate(8 58 36)"/>
+          <rect x="32" y="18" width="4" height="42" rx="1" transform="rotate(-16 34 39)"/>
+          <rect x="64" y="18" width="4" height="42" rx="1" transform="rotate(16 66 39)"/>
+          <rect x="24" y="25" width="4" height="35" rx="1" transform="rotate(-24 26 42)"/>
+          <rect x="72" y="25" width="4" height="35" rx="1" transform="rotate(24 74 42)"/>
+          <rect x="16" y="32" width="4" height="28" rx="1" transform="rotate(-32 18 46)"/>
+          <rect x="80" y="32" width="4" height="28" rx="1" transform="rotate(32 82 46)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="eyebrow">SQA Education × Affinity HR</div>
+    <h1>Practice Your Interview Skills</h1>
+    <p class="header-sub">Hands-on activities to build your confidence — using everything you learned from Gayle. Take your time. There are no wrong answers.</p>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <span class="progress-label">Your progress</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0 / 5</span>
+  </div>
+
+  <!-- ACTIVITY 1: STAR Method -->
+  <section class="activity" data-activity="1">
+    <div class="activity-number">1</div>
+    <span class="activity-tag">⭐ STAR Method</span>
+    <h2>Tell a story using STAR</h2>
+    <p class="activity-intro">Use the STAR method to answer this question. Remember Gayle's tip: keep each part to 1–2 sentences. Short and clear wins!</p>
+
+    <div class="question">Tell me about a time you worked hard to solve a problem.</div>
+
+    <div class="star-grid">
+      <div class="star-box" id="star-s"><div class="star-letter">S</div><div class="star-name">Situation</div></div>
+      <div class="star-box" id="star-t"><div class="star-letter">T</div><div class="star-name">Task</div></div>
+      <div class="star-box" id="star-a"><div class="star-letter">A</div><div class="star-name">Action</div></div>
+      <div class="star-box" id="star-r"><div class="star-letter">R</div><div class="star-name">Result</div></div>
+    </div>
+
+    <label class="field-label">S — Situation <span class="helper">What was happening?</span></label>
+    <textarea id="star-s-input" data-star="s" placeholder="Example: We were very busy at my job and someone called in sick..."></textarea>
+
+    <label class="field-label">T — Task <span class="helper">What did you need to do?</span></label>
+    <textarea id="star-t-input" data-star="t" placeholder="Example: I needed to cover their work so we could finish on time..."></textarea>
+
+    <label class="field-label">A — Action <span class="helper">What steps did you take?</span></label>
+    <textarea id="star-a-input" data-star="a" placeholder="Example: I stayed late and divided the tasks with a coworker..."></textarea>
+
+    <label class="field-label">R — Result <span class="helper">What happened in the end?</span></label>
+    <textarea id="star-r-input" data-star="r" placeholder="Example: We finished on time and my manager thanked me!"></textarea>
+
+    <div class="action-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="completeActivity(1)">I'm done — show me feedback ✨</button>
+    </div>
+
+    <div class="feedback" id="feedback-1">
+      <div class="feedback-title">🌟 Beautiful work!</div>
+      <div class="feedback-body">
+        You just built a full STAR answer. <strong>This is a real interview skill!</strong> Save your answer somewhere safe — you can use this story in a real interview. Try it out loud now: read your four parts as one short story. That's exactly how Gayle showed it!
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY 2: Frame your experience -->
+  <section class="activity" data-activity="2">
+    <div class="activity-number">2</div>
+    <span class="activity-tag">💪 Your experience is an asset</span>
+    <h2>Talk about YOUR background with confidence</h2>
+    <p class="activity-intro">Gayle said: <em>"Your experience is an asset. Don't downplay it!"</em> Fill in the blanks to make a strong opening line about yourself.</p>
+
+    <div class="question">Tell me about yourself.</div>
+
+    <p style="margin: 16px 0; color: var(--text-soft); font-size: 15px;">Build your answer:</p>
+
+    <div style="background: var(--warm-white); border-radius: 14px; padding: 20px; line-height: 2.4; font-size: 16px;">
+      "My name is
+      <input type="text" id="bg-name" placeholder="your name" style="display:inline-block; width:auto; min-width:140px; padding: 6px 12px;">.
+      I am from
+      <input type="text" id="bg-country" placeholder="your country" style="display:inline-block; width:auto; min-width:140px; padding: 6px 12px;">,
+      where I worked as a
+      <input type="text" id="bg-job" placeholder="your past job" style="display:inline-block; width:auto; min-width:160px; padding: 6px 12px;">
+      for
+      <input type="text" id="bg-years" placeholder="X" style="display:inline-block; width:50px; padding: 6px 12px;">
+      years. That taught me how to
+      <input type="text" id="bg-skill" placeholder="one skill (e.g., work hard, solve problems)" style="display:inline-block; width:auto; min-width:280px; padding: 6px 12px;">.
+      Now I'm ready for a fresh start here."
+    </div>
+
+    <div class="action-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="completeActivity(2)">Show me my full answer 🎤</button>
+    </div>
+
+    <div class="feedback" id="feedback-2">
+      <div class="feedback-title">🎤 Read this out loud:</div>
+      <div class="feedback-body" id="bg-result">
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY 3: Do or Don't -->
+  <section class="activity" data-activity="3">
+    <div class="activity-number">3</div>
+    <span class="activity-tag">✓ Do or Don't?</span>
+    <h2>Drag each action to the right box</h2>
+    <p class="activity-intro">Some things help you in an interview. Others hurt you. Drag each action to the correct side. (On mobile? Tap an item, then tap a box.)</p>
+
+    <div class="draggable-pool" id="dragPool">
+      <div class="draggable-pool-label">Drag these to a box:</div>
+      <div class="draggable" draggable="true" data-correct="do">Research the company before you go</div>
+      <div class="draggable" draggable="true" data-correct="dont">Check your phone during the interview</div>
+      <div class="draggable" draggable="true" data-correct="do">Arrive 10 minutes early</div>
+      <div class="draggable" draggable="true" data-correct="dont">Say bad things about your old boss</div>
+      <div class="draggable" draggable="true" data-correct="do">Make eye contact and smile</div>
+      <div class="draggable" draggable="true" data-correct="dont">Say "I have no weaknesses"</div>
+      <div class="draggable" draggable="true" data-correct="do">Be honest and be yourself</div>
+      <div class="draggable" draggable="true" data-correct="dont">Bring up salary on the first interview</div>
+    </div>
+
+    <div class="dodont-grid">
+      <div class="dodont-col do-col">
+        <div class="dodont-header">✓ DO THIS</div>
+        <div class="dodont-zone" data-zone="do" id="doZone"></div>
+      </div>
+      <div class="dodont-col dont-col">
+        <div class="dodont-header">✗ DON'T DO THIS</div>
+        <div class="dodont-zone" data-zone="dont" id="dontZone"></div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="completeActivity(3)">Check my answers ✅</button>
+    </div>
+
+    <div class="feedback" id="feedback-3">
+      <div class="feedback-title">🎯 Results:</div>
+      <div class="feedback-body" id="dodont-result"></div>
+    </div>
+  </section>
+
+  <!-- PEP TALK -->
+  <div class="pep-talk">
+    <div class="pep-talk-text">
+      "Being bilingual is a <strong>competitive advantage</strong>. Don't say 'my English isn't perfect' — say 'I have an accent, but I communicate clearly.'"<br>
+      <span style="font-size: 14px; opacity: 0.8; font-style: normal; display: block; margin-top: 10px;">— Gayle Feinstein</span>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 4: Match smart questions -->
+  <section class="activity" data-activity="4">
+    <div class="activity-number">4</div>
+    <span class="activity-tag">💬 Smart questions to ask</span>
+    <h2>Match each situation to the right question</h2>
+    <p class="activity-intro">When the interviewer asks "Do you have any questions for us?" — say YES! Match each goal to the smart question Gayle suggested.</p>
+
+    <div class="match-pair">
+      <div class="match-prompt">I want to know what they expect from me</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select" data-correct="success">
+        <option value="">-- choose a question --</option>
+        <option value="success">What does success look like in this role in the first few months?</option>
+        <option value="enjoy">What do you enjoy most about working here?</option>
+        <option value="change">If you could change one thing about the firm, what would it be?</option>
+        <option value="skills">What are the most important skills for this position?</option>
+      </select>
+    </div>
+
+    <div class="match-pair">
+      <div class="match-prompt">I want to know if I have the right skills</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select" data-correct="skills">
+        <option value="">-- choose a question --</option>
+        <option value="success">What does success look like in this role in the first few months?</option>
+        <option value="enjoy">What do you enjoy most about working here?</option>
+        <option value="change">If you could change one thing about the firm, what would it be?</option>
+        <option value="skills">What are the most important skills for this position?</option>
+      </select>
+    </div>
+
+    <div class="match-pair">
+      <div class="match-prompt">I want to know if the team culture is good</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select" data-correct="enjoy">
+        <option value="">-- choose a question --</option>
+        <option value="success">What does success look like in this role in the first few months?</option>
+        <option value="enjoy">What do you enjoy most about working here?</option>
+        <option value="change">If you could change one thing about the firm, what would it be?</option>
+        <option value="skills">What are the most important skills for this position?</option>
+      </select>
+    </div>
+
+    <div class="match-pair">
+      <div class="match-prompt">I want to hear honest feedback about the firm</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select" data-correct="change">
+        <option value="">-- choose a question --</option>
+        <option value="success">What does success look like in this role in the first few months?</option>
+        <option value="enjoy">What do you enjoy most about working here?</option>
+        <option value="change">If you could change one thing about the firm, what would it be?</option>
+        <option value="skills">What are the most important skills for this position?</option>
+      </select>
+    </div>
+
+    <div class="action-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="completeActivity(4)">Check my matches 🎯</button>
+    </div>
+
+    <div class="feedback" id="feedback-4">
+      <div class="feedback-title">💬 Great thinking!</div>
+      <div class="feedback-body" id="match-result"></div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY 5: Salary -->
+  <section class="activity" data-activity="5">
+    <div class="activity-number">5</div>
+    <span class="activity-tag">💰 The tricky salary question</span>
+    <h2>What's the BEST answer?</h2>
+    <p class="activity-intro">The interviewer asks: <em>"What salary are you looking for?"</em> What would Gayle say is the smartest answer? Choose one:</p>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+      <label class="answer-choice" style="display:flex; gap:14px; padding: 18px 20px; background: var(--warm-white); border: 2px solid var(--soft-gray); border-radius: 14px; cursor:pointer; transition: all 0.2s ease;">
+        <input type="radio" name="salary" value="a" style="margin-top: 4px; accent-color: var(--sqa-orange);">
+        <span style="font-size:15px;">"I need at least $50,000 a year, that's my minimum."</span>
+      </label>
+      <label class="answer-choice" style="display:flex; gap:14px; padding: 18px 20px; background: var(--warm-white); border: 2px solid var(--soft-gray); border-radius: 14px; cursor:pointer; transition: all 0.2s ease;">
+        <input type="radio" name="salary" value="b" style="margin-top: 4px; accent-color: var(--sqa-orange);">
+        <span style="font-size:15px;">"I'm open to discussing. Can you share the range for this role?"</span>
+      </label>
+      <label class="answer-choice" style="display:flex; gap:14px; padding: 18px 20px; background: var(--warm-white); border: 2px solid var(--soft-gray); border-radius: 14px; cursor:pointer; transition: all 0.2s ease;">
+        <input type="radio" name="salary" value="c" style="margin-top: 4px; accent-color: var(--sqa-orange);">
+        <span style="font-size:15px;">"Whatever you want to pay me is okay."</span>
+      </label>
+      <label class="answer-choice" style="display:flex; gap:14px; padding: 18px 20px; background: var(--warm-white); border: 2px solid var(--soft-gray); border-radius: 14px; cursor:pointer; transition: all 0.2s ease;">
+        <input type="radio" name="salary" value="d" style="margin-top: 4px; accent-color: var(--sqa-orange);">
+        <span style="font-size:15px;">"Also — what benefits do you offer?"</span>
+      </label>
+    </div>
+
+    <div class="action-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="completeActivity(5)">Check my answer 💡</button>
+    </div>
+
+    <div class="feedback" id="feedback-5">
+      <div class="feedback-title" id="salary-title"></div>
+      <div class="feedback-body" id="salary-result"></div>
+    </div>
+  </section>
+
+  <!-- COMPLETION -->
+  <div class="completion" id="completion">
+    <div class="completion-icon">🌟</div>
+    <h2>You did it!</h2>
+    <p>You just practiced everything Gayle taught us. <strong style="color: var(--sqa-orange-light);">You are ready.</strong></p>
+    <p style="font-size:16px; margin-bottom: 0;">⬇️ <strong>Last step:</strong> Send your answers to your teacher so they can see your great work!</p>
+  </div>
+
+  <!-- SUBMISSION SECTION -->
+  <section class="activity" id="submitSection" style="display:none; margin-top: 28px;">
+    <div class="activity-number" style="background: var(--sqa-purple);">✓</div>
+    <span class="activity-tag" style="background: #e8e3f5; color: var(--sqa-purple);">📨 Submit your answers</span>
+    <h2>Send your work to your teacher</h2>
+    <p class="activity-intro">We saved a summary of your answers below. <strong>Copy it</strong>, then paste it into the form. Your teacher will be so proud of you! 💜</p>
+
+    <div style="margin-left: 60px;">
+      <label class="field-label">Your complete practice summary <span class="helper">(tap to select all, then copy)</span></label>
+      <textarea id="summaryBox" readonly style="min-height: 220px; font-family: 'Courier New', monospace; font-size: 13px; background: var(--soft-gray); cursor: pointer;" onclick="this.select(); document.execCommand('copy'); this.nextElementSibling.style.display='inline-block';"></textarea>
+      <span id="copiedMsg" style="display:none; margin-top:8px; color: var(--success-green); font-weight: 600; font-size: 14px;">✓ Copied! Now paste it in the form below.</span>
+
+      <div style="margin-top: 24px;">
+        <p style="font-weight: 600; color: var(--sqa-purple); margin-bottom: 12px;">📝 Paste your summary in this form:</p>
+        <div style="background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px var(--shadow-purple); border: 2px solid var(--soft-gray);">
+          <iframe
+            src="https://form.jotform.com/261323234456048"
+            width="100%"
+            height="650"
+            frameborder="0"
+            style="display: block; border: 0;"
+            allow="geolocation; microphone; camera; fullscreen"
+            title="Submit your interview practice answers">
+          </iframe>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #fff6ec 0%, #fde8d4 100%); border-radius: 14px; border-left: 4px solid var(--sqa-orange);">
+        <p style="margin: 0; color: var(--text-dark); font-size: 15px;">
+          💡 <strong>Tip:</strong> Practice your answers out loud 3 times before your next interview. Stand up. Smile. Be proud of where you come from! Every interview is one more step forward. 🌟
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const completed = new Set();
+  const totalActivities = 5;
+
+  function updateProgress() {
+    const pct = (completed.size / totalActivities) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = completed.size + ' / ' + totalActivities;
+    if (completed.size === totalActivities) {
+      document.getElementById('completion').classList.add('show');
+      buildSummary();
+      document.getElementById('submitSection').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('completion').scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 400);
+    }
+  }
+
+  function buildSummary() {
+    const s = document.getElementById('star-s-input').value.trim() || '(not answered)';
+    const t = document.getElementById('star-t-input').value.trim() || '(not answered)';
+    const a = document.getElementById('star-a-input').value.trim() || '(not answered)';
+    const r = document.getElementById('star-r-input').value.trim() || '(not answered)';
+
+    const bgName = document.getElementById('bg-name').value.trim() || '(not answered)';
+    const bgCountry = document.getElementById('bg-country').value.trim() || '(not answered)';
+    const bgJob = document.getElementById('bg-job').value.trim() || '(not answered)';
+    const bgYears = document.getElementById('bg-years').value.trim() || '(not answered)';
+    const bgSkill = document.getElementById('bg-skill').value.trim() || '(not answered)';
+
+    // Do/Don't score
+    const doItems = document.querySelectorAll('#doZone .draggable');
+    const dontItems = document.querySelectorAll('#dontZone .draggable');
+    let dodontCorrect = 0, dodontTotal = 0;
+    doItems.forEach(i => { dodontTotal++; if (i.dataset.correct === 'do') dodontCorrect++; });
+    dontItems.forEach(i => { dodontTotal++; if (i.dataset.correct === 'dont') dodontCorrect++; });
+
+    // Match score
+    let matchCorrect = 0, matchTotal = 0;
+    document.querySelectorAll('.match-select').forEach(sel => {
+      matchTotal++;
+      if (sel.value === sel.dataset.correct) matchCorrect++;
+    });
+
+    // Salary answer
+    const salaryChoice = document.querySelector('input[name="salary"]:checked');
+    const salaryAnswer = salaryChoice ? salaryChoice.value.toUpperCase() : '(not answered)';
+
+    const summary = `═══ INTERVIEW PRACTICE — MY ANSWERS ═══
+
+⭐ STAR METHOD STORY
+Situation: ${s}
+Task: ${t}
+Action: ${a}
+Result: ${r}
+
+💪 ABOUT MYSELF
+Name: ${bgName}
+Country: ${bgCountry}
+Past job: ${bgJob}
+Years of experience: ${bgYears}
+Skill I learned: ${bgSkill}
+
+✓ DO OR DON'T QUIZ
+Score: ${dodontCorrect} / ${dodontTotal}
+
+💬 SMART QUESTIONS MATCH
+Score: ${matchCorrect} / ${matchTotal}
+
+💰 SALARY QUESTION
+My answer: ${salaryAnswer}
+
+═══ Practice complete! ═══`;
+
+    document.getElementById('summaryBox').value = summary;
+  }
+
+  function markComplete(num) {
+    if (!completed.has(num)) {
+      completed.add(num);
+      document.querySelector(`[data-activity="${num}"]`).classList.add('complete');
+      updateProgress();
+    }
+  }
+
+  // ACTIVITY 1: STAR
+  document.querySelectorAll('[data-star]').forEach(t => {
+    t.addEventListener('input', () => {
+      const letter = t.dataset.star;
+      const box = document.getElementById('star-' + letter);
+      if (t.value.trim().length > 5) box.classList.add('filled');
+      else box.classList.remove('filled');
+    });
+  });
+
+  // ACTIVITY 2: Background
+  function buildBackgroundAnswer() {
+    const name = document.getElementById('bg-name').value.trim() || '[your name]';
+    const country = document.getElementById('bg-country').value.trim() || '[your country]';
+    const job = document.getElementById('bg-job').value.trim() || '[your past job]';
+    const years = document.getElementById('bg-years').value.trim() || '[X]';
+    const skill = document.getElementById('bg-skill').value.trim() || '[your skill]';
+    return `<em style="font-family: 'Fraunces', serif; font-size: 16.5px; color: var(--text-dark); line-height: 1.7;">"My name is <strong>${name}</strong>. I am from <strong>${country}</strong>, where I worked as a <strong>${job}</strong> for <strong>${years}</strong> years. That taught me how to <strong>${skill}</strong>. Now I'm ready for a fresh start here."</em><br><br><strong>Practice this 3 times out loud before your next interview.</strong> Stand up. Smile. Be proud of where you come from!`;
+  }
+
+  // ACTIVITY 3: Drag & drop
+  const draggables = document.querySelectorAll('.draggable');
+  const zones = document.querySelectorAll('.dodont-zone');
+  let touchSelected = null;
+
+  draggables.forEach(d => {
+    d.addEventListener('dragstart', (e) => {
+      d.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', '');
+      e.dataTransfer.effectAllowed = 'move';
+      window._draggedItem = d;
+    });
+    d.addEventListener('dragend', () => d.classList.remove('dragging'));
+
+    // Mobile: tap to select
+    d.addEventListener('click', () => {
+      if (touchSelected === d) {
+        d.style.outline = '';
+        touchSelected = null;
+      } else {
+        if (touchSelected) touchSelected.style.outline = '';
+        d.style.outline = '3px solid var(--sqa-orange)';
+        touchSelected = d;
+      }
+    });
+  });
+
+  zones.forEach(z => {
+    z.addEventListener('dragover', (e) => { e.preventDefault(); z.style.background = 'rgba(240, 127, 61, 0.15)'; });
+    z.addEventListener('dragleave', () => z.style.background = '');
+    z.addEventListener('drop', (e) => {
+      e.preventDefault();
+      z.style.background = '';
+      if (window._draggedItem) z.appendChild(window._draggedItem);
+    });
+
+    // Mobile: tap zone to drop selected
+    z.addEventListener('click', () => {
+      if (touchSelected) {
+        z.appendChild(touchSelected);
+        touchSelected.style.outline = '';
+        touchSelected = null;
+      }
+    });
+  });
+
+  // ACTIVITY HANDLERS
+  function completeActivity(num) {
+    const fb = document.getElementById('feedback-' + num);
+
+    if (num === 1) {
+      const filled = ['s','t','a','r'].every(l => document.getElementById('star-' + l + '-input').value.trim().length > 5);
+      if (!filled) {
+        alert('Please fill in all four parts (S, T, A, R) with at least a short sentence each.');
+        return;
+      }
+    }
+
+    if (num === 2) {
+      document.getElementById('bg-result').innerHTML = buildBackgroundAnswer();
+    }
+
+    if (num === 3) {
+      const doItems = document.querySelectorAll('#doZone .draggable');
+      const dontItems = document.querySelectorAll('#dontZone .draggable');
+      const poolItems = document.querySelectorAll('#dragPool .draggable');
+
+      if (poolItems.length > 0) {
+        alert('You still have items to sort! Drag them into a box first.');
+        return;
+      }
+
+      let correct = 0, total = 0;
+      doItems.forEach(i => { total++; if (i.dataset.correct === 'do') correct++; });
+      dontItems.forEach(i => { total++; if (i.dataset.correct === 'dont') correct++; });
+
+      const html = `<p>You got <strong>${correct} out of ${total}</strong> correct!</p>
+      <p style="margin-top:10px;">Remember Gayle's words: <em>"Be honest. Be yourself. Be on time. Look them in the eye. That's most of the battle right there."</em></p>`;
+      document.getElementById('dodont-result').innerHTML = html;
+    }
+
+    if (num === 4) {
+      let correct = 0, total = 0;
+      document.querySelectorAll('.match-select').forEach(s => {
+        total++;
+        s.classList.remove('correct', 'incorrect');
+        if (s.value === s.dataset.correct) {
+          correct++;
+          s.classList.add('correct');
+        } else if (s.value) {
+          s.classList.add('incorrect');
+        }
+      });
+      document.getElementById('match-result').innerHTML = `You matched <strong>${correct} out of ${total}</strong> correctly!<br><br>Asking good questions shows you did your homework. <strong>It's also YOUR interview</strong> — Gayle reminded us: you're evaluating them too!`;
+    }
+
+    if (num === 5) {
+      const choice = document.querySelector('input[name="salary"]:checked');
+      if (!choice) {
+        alert('Pick one answer first!');
+        return;
+      }
+      const title = document.getElementById('salary-title');
+      const result = document.getElementById('salary-result');
+      if (choice.value === 'b') {
+        title.innerHTML = '🎯 YES! That\'s exactly what Gayle said.';
+        result.innerHTML = `<strong>"I'm open to discussing. Can you share the range for this role?"</strong><br><br>Let them give the number first. This shows you're flexible and professional. <strong>Don't bring up salary or benefits on the FIRST interview</strong> — wait until they ask, or until the second interview.`;
+      } else if (choice.value === 'a') {
+        title.innerHTML = '⚠️ Not quite!';
+        result.innerHTML = `Giving a specific number on the first interview can hurt you. Gayle's advice: <strong>"I'm open to discussing. Can you share the range for this role?"</strong> — let them say the number first.`;
+      } else if (choice.value === 'c') {
+        title.innerHTML = '⚠️ Be careful!';
+        result.innerHTML = `Don't undersell yourself. Gayle's advice: <strong>"I'm open to discussing. Can you share the range for this role?"</strong> — this keeps you flexible AND professional.`;
+      } else {
+        title.innerHTML = '⚠️ Wait — too soon!';
+        result.innerHTML = `Gayle was very clear: <strong>don't bring up benefits on the first interview!</strong> Wait until the second interview or when they offer you the job. For salary, say: <strong>"I'm open to discussing. Can you share the range for this role?"</strong>`;
+      }
+    }
+
+    fb.classList.add('show');
+    markComplete(num);
+  }
+
+  // Radio choice styling
+  document.querySelectorAll('input[name="salary"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('.answer-choice').forEach(l => {
+        l.style.borderColor = 'var(--soft-gray)';
+        l.style.background = 'var(--warm-white)';
+      });
+      const label = r.closest('.answer-choice');
+      label.style.borderColor = 'var(--sqa-orange)';
+      label.style.background = '#fff6ec';
+    });
+  });
+</script>
+
+</body>
+</html>
